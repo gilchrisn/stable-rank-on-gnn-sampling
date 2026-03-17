@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Data
+datasets/
+*.pt
+*.pth
+
+# Outputs
+outputs/
+results/
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db
+
+
+theory/
+.venv/
+__pycache__/
+datasets/
+examples/
+outputs/
+sras_research.egg-info
+
+.claude
+datasets
+report

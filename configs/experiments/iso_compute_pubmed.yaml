@@ -1,0 +1,19 @@
+
+# Iso-Compute Comparison on PubMed
+
+data:
+  active_dataset: PubMed
+
+model:
+  architecture: SAGE
+  hidden_dim: 64
+
+metrics:
+  iso_compute:
+    enabled: true
+    total_budget: 50000  # Enforce equal edge count
+
+experiment:
+  baseline:
+    methods: ['uniform', 'sras', 'importance']
+    # Compare 3 methods under same total budget

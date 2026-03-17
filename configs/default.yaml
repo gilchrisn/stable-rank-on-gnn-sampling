@@ -1,0 +1,98 @@
+
+# SRAS Research Framework - Default Configuration
+# Override these settings per experiment as needed
+
+# System Settings
+system:
+  device: auto  # 'cpu', 'cuda', or 'auto'
+  seed: 42
+  num_workers: 4
+
+# Data Settings
+data:
+  root_dir: datasets
+  cache_processed: true
+  
+  # Dataset configurations
+  datasets:
+    Cora:
+      path: datasets/Cora
+      num_features: 1433
+      num_classes: 7
+    
+    CiteSeer:
+      path: datasets/CiteSeer
+      num_features: 3703
+      num_classes: 6
+    
+    PubMed:
+      path: datasets/PubMed
+      num_features: 500
+      num_classes: 3
+
+# Model Settings
+model:
+  architecture: GCN  # 'GCN', 'SAGE', 'GAT'
+  hidden_dim: 64
+  num_layers: 2
+  dropout: 0.5
+  
+  # Training
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  epochs: 200
+  patience: 20  # Early stopping
+
+# Oracle Settings
+oracle:
+  type: stable_rank  # 'stable_rank', 'uniform', 'hutchinson'
+  
+  # Stable Rank Oracle
+  stable_rank:
+    min_budget: 1
+    max_budget: 50
+    percentile_norm: true
+    top_k_hubs: null  # null = compute for all nodes
+  
+  # Uniform Oracle (Baseline)
+  uniform:
+    budget: 10
+
+# Sampler Settings
+sampler:
+  type: sras  # 'sras', 'uniform'
+  num_layers: 2
+
+# Metrics
+metrics:
+  compute:
+    - fidelity
+    - agreement
+    - density
+  
+  # Iso-compute constraints
+  iso_compute:
+    enabled: false
+    total_budget: 10000  # Total edges to sample
+
+# Experiment Settings
+experiment:
+  # Sensitivity Analysis
+  sensitivity:
+    budgets: [5, 10, 20, 50]
+    num_trials: 1
+  
+  # Baseline Comparison
+  baseline:
+    budget: 10
+    methods: ['uniform', 'sras']
+
+# Output Settings
+output:
+  results_dir: outputs/results
+  models_dir: outputs/models
+  plots_dir: outputs/plots
+  
+  # Logging
+  log_level: INFO
+  save_intermediate: false
